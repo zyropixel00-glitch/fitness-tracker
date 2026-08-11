@@ -1,5 +1,11 @@
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
+
+if (fs.existsSync(path.join(__dirname, '.env'))) {
+  process.loadEnvFile(path.join(__dirname, '.env'));
+}
+
 const db = require('./db');
 
 const app = express();

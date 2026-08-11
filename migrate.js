@@ -2,6 +2,10 @@ const fs = require('fs');
 const path = require('path');
 const db = require('./db');
 
+if (fs.existsSync(path.join(__dirname, '.env'))) {
+  process.loadEnvFile(path.join(__dirname, '.env'));
+}
+
 const DATA_FILE = path.join(__dirname, 'data', 'records.json');
 
 async function main() {

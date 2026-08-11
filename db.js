@@ -16,12 +16,18 @@ function supabaseHeaders() {
 }
 
 async function supabaseRequest(table, options = {}) {
-  const res = await fetch(SUPABASE_URL + '/rest/v1/' + table, options);
+  const headers = { ...supabaseHeaders(), ...(options.headers || {}) };
+  const res = await fetch(SUPABASE_URL + '/rest/v1/' + table, { ...options, headers });
+  const text = await res.text();
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error('Supabase ' + res.status + ': ' + body);
+    throw new Error('Supabase ' + res.status + ': ' + text);
   }
-  return res.json();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    return text;
+  }
 }
 
 function loadLocal() {
